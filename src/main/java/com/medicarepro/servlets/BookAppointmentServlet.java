@@ -16,7 +16,10 @@ public class BookAppointmentServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            String patientQuery = request.getParameter("searchQuery").trim();
+            // ✅ FIXED null check here
+            String patientQueryRaw = request.getParameter("searchQuery");
+            String patientQuery = (patientQueryRaw != null) ? patientQueryRaw.trim() : "";
+
             int patientId = new PatientDAO().getPatientIdByNameOrId(patientQuery);
 
             if (patientId == -1 || patientId == 0) {
@@ -28,17 +31,27 @@ public class BookAppointmentServlet extends HttpServlet {
             int doctorId;
             double amount;
             try {
-                doctorId = Integer.parseInt(request.getParameter("doctorId").trim());
-                amount = Double.parseDouble(request.getParameter("amount").trim());
+                // ✅ FIXED null check here
+                String doctorIdRaw = request.getParameter("doctorId");
+                String amountRaw = request.getParameter("amount");
+
+                doctorId = (doctorIdRaw != null) ? Integer.parseInt(doctorIdRaw.trim()) : 0;
+                amount = (amountRaw != null) ? Double.parseDouble(amountRaw.trim()) : 0.0;
             } catch (NumberFormatException e) {
                 request.setAttribute("message", "Invalid doctor ID or amount.");
                 request.getRequestDispatcher("bookAppointment.jsp").forward(request, response);
                 return;
             }
 
-            String disease = request.getParameter("disease").trim();
-            String dateStr = request.getParameter("date").trim();
-            String time = request.getParameter("time").trim();
+            // ✅ FIXED null check for remaining form inputs
+            String diseaseRaw = request.getParameter("disease");
+            String disease = (diseaseRaw != null) ? diseaseRaw.trim() : "";
+
+            String dateStrRaw = request.getParameter("date");
+            String dateStr = (dateStrRaw != null) ? dateStrRaw.trim() : "";
+
+            String timeRaw = request.getParameter("time");
+            String time = (timeRaw != null) ? timeRaw.trim() : "";
 
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             Date appointmentDate = sdf.parse(dateStr);
@@ -94,18 +107,16 @@ public class BookAppointmentServlet extends HttpServlet {
                     request.setAttribute("message", "Appointment booked, but failed to send email.");
                 }
 
-                // Set success message in session
                 HttpSession session = request.getSession();
                 session.setAttribute("bookingMessage",
                         "✅ Booking confirmed! Please pay the consultation fee at the hospital reception.");
 
-                // Redirect based on who booked
                 if (session.getAttribute("admin") != null) {
                     response.sendRedirect("adminDashboard.jsp");
                 } else if (session.getAttribute("patient") != null) {
                     response.sendRedirect("patientDashboard.jsp");
                 } else {
-                    response.sendRedirect("index.jsp"); // fallback
+                    response.sendRedirect("index.jsp");
                 }
 
             } else {

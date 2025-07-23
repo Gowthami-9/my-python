@@ -8,8 +8,8 @@ import java.util.Properties;
 
 public class EmailUtil {
 	public static void sendEmail(String toEmail, String subject, String messageText) throws MessagingException {
-		final String fromEmail = "pallapusuresh2000@gmail.com";
-		final String password = " jtpboasrojjvmxzt"; // Use App Password if 2FA is on
+		final String fromEmail = "shalini200314@gmail.com";
+		final String password = "zish neqv omuo teab"; 
 
 		Properties props = new Properties();
 		props.put("mail.smtp.host", "smtp.gmail.com"); // or your SMTP server

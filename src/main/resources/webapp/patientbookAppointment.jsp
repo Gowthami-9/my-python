@@ -95,6 +95,7 @@ p {
 	<h2>Book Appointment</h2>
 	<%
 	String message = (String) request.getAttribute("message");
+	  Patient patient=(Patient) request.getAttribute("patient");
 	if (message != null) {
 	%>
 	<p>
@@ -104,10 +105,9 @@ p {
 	}
 	%>
 	<form method="post" action="BookAppointmentServlet">
-		<label>Enter Patient Full NAME (registered patient only)</label> <input
-			type="text" name="searchQuery" placeholder="Enter patient name or ID"
-			required> <label>Disease:</label> <input type="text"
-			name="disease" required> <label>Department:</label> <select
+		<label>Enter Patient Full NAME (registered patient only):</label>
+		<input type="text" name="searchQuery" placeholder="Enter patient name or ID"
+			required value="<%= patient != null ? patient.getId() : "" %>"> <label>Department:</label> <select
 			name="department" id="department"
 			onchange="fetchDoctorsByDepartment()" required>
 			<option value="">Select Department</option>

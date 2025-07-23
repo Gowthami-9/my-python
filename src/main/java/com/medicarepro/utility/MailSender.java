@@ -8,8 +8,8 @@ import java.util.Properties;
 public class MailSender {
 
     public static void sendEmail(String toEmail, String subject, String messageText) throws MessagingException {
-        final String fromEmail = "pallapusuresh2000@gmail.com"; // your Gmail
-        final String password = "jtpboasrojjvmxzt";     // use app-specific password (not your Gmail password)
+        final String fromEmail = "shalini200314@gmail.com"; // your Gmail
+        final String password = "zish neqv omuo teab";     // use app-specific password (not your Gmail password)
 
         Properties props = new Properties();
         props.put("mail.smtp.auth", true);

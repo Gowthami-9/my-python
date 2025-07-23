@@ -259,6 +259,20 @@ public class Patient {
 	public void setDiet(String diet) {
 		this.diet = diet;
 	}
+//
+//	@Override
+//	public String toString() {
+//		return "Patient [id=" + id + ", fullName=" + fullName + ", gender=" + gender + ", bloodGroup=" + bloodGroup
+//				+ ", maritalStatus=" + maritalStatus + ", phone=" + phone + ", alternatePhone=" + alternatePhone
+//				+ ", email=" + email + ", address=" + address + ", emergencyName=" + emergencyName
+//				+ ", emergencyRelation=" + emergencyRelation + ", emergencyPhone=" + emergencyPhone + ", govtIdType="
+//				+ govtIdType + ", govtIdNumber=" + govtIdNumber + ", insuranceCompany=" + insuranceCompany
+//				+ ", insuranceNumber=" + insuranceNumber + ", allergies=" + allergies + ", history=" + history
+//				+ ", medications=" + medications + ", habits=" + habits + ", patientType=" + patientType + ", dob="
+//				+ dob + ", admissionDate=" + admissionDate + ", dischargeDate=" + dischargeDate + ", age=" + age
+//				+ ", ward=" + ward + ", bed=" + bed + ", doctor=" + doctor + ", reason=" + reason + ", instructions="
+//				+ instructions + ", diet=" + diet + "]";
+//	}
 
 	// Getters and Setters
 	// (Generate using IDE or manually write for each field)

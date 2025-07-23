@@ -1,14 +1,13 @@
 package com.medicarepro.servlets;
 
+import java.io.IOException;
+
 import com.medicarepro.DAO.AdminDAO;
-
-
 import com.medicarepro.DTO.AdminDTO;
 
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
-import java.io.IOException;
 
 @WebServlet("/AdminLoginServlet")
 public class AdminLoginServlet extends HttpServlet {

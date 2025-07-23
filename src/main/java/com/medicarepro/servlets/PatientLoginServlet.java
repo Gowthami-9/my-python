@@ -18,7 +18,7 @@ public class PatientLoginServlet extends HttpServlet {
 
 		PatientDAO dao = new PatientDAO();
 		Patient patient = dao.validateLogin(email, phone);
-
+           System.err.println(patient);
 		if (patient != null) {
 			HttpSession session = request.getSession();
 			session.setAttribute("patient", patient);

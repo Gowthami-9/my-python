@@ -139,10 +139,10 @@
 		<div class="footer-section">
 			<h3>Contact Us</h3>
 			<p>
-				<i class="fas fa-envelope"></i> pallapusuresh2000@gmail.com
+				<i class="fas fa-envelope"></i> shalini200314@gmail.com
 			</p>
 			<p>
-				<i class="fas fa-phone"></i> +91 77994 65956
+				<i class="fas fa-phone"></i> +91 8431625363
 			</p>
 			<p>
 				<i class="fas fa-map-marker-alt"></i> Site No 24, Outer Ring Rd,
@@ -156,7 +156,7 @@
 			<h3>Follow Us</h3>
 			<div class="social-icons">
 				<a href="https://www.facebook.com/" title="Facebook"><i class="fab fa-facebook-f"></i></a> <a
-					href="https://www.linkedin.com/in/suresh-pallapu" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a> <a
+					href="https://www.linkedin.com/feed/" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a> <a
 					href="https://www.instagram.com/the.only_suresh_" title="Instagram"><i class="fab fa-instagram"></i></a> <a
 					href="https://x.com/sureshpallapu7" title="Twitter"><i class="fab fa-twitter"></i></a>
 			</div>
